@@ -68,6 +68,9 @@ RUN chmod -R u+w /app/src
 
 
 ENV PYTHONUNBUFFERED=1
+# The server registers tools by iterating a set of module names; a fixed hash
+# seed keeps tools/list order stable across restarts.
+ENV PYTHONHASHSEED=0
 ENV MCP_TRANSPORT=streamable-http
 ENV MCP_PATH=/mcp/
 ENV MCP_HOST=0.0.0.0
